@@ -1,3 +1,10 @@
+# duo-carrot — Surface Duo Dual Experience (fork)
+
+> **This is [duo-carrot](https://github.com/Andriuskevicius/duo-carrot)** — a personal fork of [Archfx/duo-de](https://github.com/Archfx/duo-de).
+> See **[CARROT.md](CARROT.md)** for what changed: vanilla-only, no personal patches, **split screens when open** by default.
+
+---
+
 # Surface-duo Dual Experience [duo-de][A15]
 
 

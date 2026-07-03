@@ -2,9 +2,8 @@
 
 echo
 echo "--------------------------------------"
-echo "          AOSP 15.0 Buildbot          "
-echo "                  by                  "
-echo "                ponces                "
+echo "       duo-carrot AOSP Buildbot       "
+echo "     fork of duo-de by Andriuskevicius"
 echo "--------------------------------------"
 echo
 
@@ -14,7 +13,7 @@ set -e
 export BUILD_NUMBER="$(date +%y%m%d)"
 
 BUILD_ROOT="$PWD/treble_aosp"
-BUILD_DIR=$PWD/duo-de/builds
+BUILD_DIR=$PWD/duo-carrot/builds
 
 
 initRepos() {
@@ -42,12 +41,12 @@ applyPatches() {
     bash $BUILD_ROOT/patch.sh $BUILD_ROOT trebledroid
     echo
 
-    echo "--> Applying personal patches"
-    bash $BUILD_ROOT/patch.sh $BUILD_ROOT personal
-    echo
-
     echo "--> Applying DUO-DE patches"
     bash $BUILD_ROOT/patch.sh $BUILD_ROOT duo
+    echo
+
+    echo "--> Applying duo-carrot patches"
+    bash $BUILD_ROOT/patch.sh $BUILD_ROOT carrot
     echo
 
     echo "--> Generating makefiles"
@@ -101,18 +100,7 @@ buildVndkliteVariant() {
 }
 
 buildVariants() {
-    # buildVariant treble_a64_bvN
-    # buildVariant treble_a64_bgN
-    
-    buildVariant treble_arm64_bgN
     buildVariant treble_arm64_bvN
-    
-    
- 
-    # buildVndkliteVariant treble_a64_bvN
-    # buildVndkliteVariant treble_a64_bgN
-    # buildVndkliteVariant treble_arm64_bvN
-    # buildVndkliteVariant treble_arm64_bgN
 }
 
 generatePackages() {
@@ -144,7 +132,7 @@ generateOta() {
             [[ "$filename" == *"-vndklite"* ]] && vndk="-vndklite" || vndk=""
             name="treble_${arch}_b${variant}N${vndk}"
             size=$(wc -c $file | awk '{print $1}')
-            url="https://github.com/archfx/duo-de/releases/download/$version/$filename"
+            url="https://github.com/Andriuskevicius/duo-carrot/releases/download/$version/$filename"
             json="${json} {\"name\": \"$name\",\"size\": \"$size\",\"url\": \"$url\"},"
         done
         json="${json%?}]}"

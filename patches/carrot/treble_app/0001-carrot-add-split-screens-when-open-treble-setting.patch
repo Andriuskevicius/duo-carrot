@@ -1,0 +1,72 @@
+From 629fad570948d0b0dbdd1415c4c7c879869cea3f Mon Sep 17 00:00:00 2001
+From: andriuskevicius <andriuskevicius.ernestas@gmail.com>
+Date: Fri, 3 Jul 2026 17:06:20 +0300
+Subject: [PATCH] carrot: add split-screens-when-open treble setting
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+---
+ app/src/main/java/me/phh/treble/app/Duo.kt         | 11 +++++++++++
+ app/src/main/java/me/phh/treble/app/DuoSettings.kt |  1 +
+ app/src/main/res/xml/pref_duo.xml                  |  5 +++++
+ 3 files changed, 17 insertions(+)
+
+diff --git a/app/src/main/java/me/phh/treble/app/Duo.kt b/app/src/main/java/me/phh/treble/app/Duo.kt
+index bfdca63..c4595d5 100644
+--- a/app/src/main/java/me/phh/treble/app/Duo.kt
++++ b/app/src/main/java/me/phh/treble/app/Duo.kt
+@@ -31,6 +31,12 @@ object Duo: EntryStartup {
+                 Misc.safeSetprop("persist.sys.phh.duo.disable_hinge", value)
+             }
+ 
++            DuoSettings.disableTabletMode -> {
++                val b = sp.getBoolean(key, true)
++                val value = if(b) "1" else "0"
++                Misc.safeSetprop("persist.sys.phh.duo.disable_tablet_mode", value)
++            }
++
+             DuoSettings.lockSingleScreenPosture -> {          
+                 /*
+                     Set as string of one of three variables, convert in posture service to int. 
+@@ -205,6 +211,11 @@ object Duo: EntryStartup {
+ 
+         this.ctxt = ctxt.applicationContext
+ 
++        Misc.safeSetprop(
++            "persist.sys.phh.duo.disable_tablet_mode",
++            if (sp.getBoolean(DuoSettings.disableTabletMode, true)) "1" else "0"
++        )
++
+         //Read the current duo preferences and act on it.
+         if(isDuo2){
+             val chargeWhenPluggedIn : Boolean = SystemProperties.get("persist.sys.phh.duo.charge_pen_when_device_charging", "0") == "1"
+diff --git a/app/src/main/java/me/phh/treble/app/DuoSettings.kt b/app/src/main/java/me/phh/treble/app/DuoSettings.kt
+index 740dff3..ce821eb 100644
+--- a/app/src/main/java/me/phh/treble/app/DuoSettings.kt
++++ b/app/src/main/java/me/phh/treble/app/DuoSettings.kt
+@@ -10,6 +10,7 @@ import android.util.Log
+ 
+ object DuoSettings : Settings {
+     val disableHingeGap = "key_disable_hinge_gap"
++    val disableTabletMode = "key_duo_disable_tablet_mode"
+     val lockSingleScreenPosture = "key_duo_posture_lock"
+     val penChargingCategory = "key_duo_pen_charging_category"
+     val wirelessPenCharging = "wireless_pen_charging"
+diff --git a/app/src/main/res/xml/pref_duo.xml b/app/src/main/res/xml/pref_duo.xml
+index 409b099..ff7962a 100644
+--- a/app/src/main/res/xml/pref_duo.xml
++++ b/app/src/main/res/xml/pref_duo.xml
+@@ -9,6 +9,11 @@
+     </PreferenceCategory>
+ 
+     <PreferenceCategory android:title="Posture">
++        <SwitchPreference
++            android:defaultValue="true"
++            android:key="key_duo_disable_tablet_mode"
++            android:title="Split screens when open"
++            android:summary="Use one screen for apps and the other for keyboard (stock Duo behavior). Turn off for merged tablet mode." />
+         <ListPreference
+             android:defaultValue="dynamic"
+             android:entries="@array/pref_posture_lock_entries"
+-- 
+2.40.0
+
