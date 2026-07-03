@@ -12,6 +12,11 @@ set -e
 
 export BUILD_NUMBER="$(date +%y%m%d)"
 
+# Local flash-only build: skip private signing keys and GitHub upload.
+# Set LOCAL_BUILD=0 only if you have release keys at KEYS_DIR.
+LOCAL_BUILD="${LOCAL_BUILD:-1}"
+KEYS_DIR="${KEYS_DIR:-$HOME/.android-certs}"
+
 BUILD_ROOT="$PWD/treble_aosp"
 BUILD_DIR=$PWD/duo-carrot/builds
 
@@ -80,12 +85,17 @@ buildVariant() {
     lunch "$1"-bp1a-userdebug
     make -j$(nproc --all) installclean
     make -j$(nproc --all) systemimage
-    make -j$(nproc --all) target-files-package otatools
-    bash $BUILD_ROOT/sign.sh "../archfx-priv/keys" $OUT/signed-target_files.zip
-    unzip -jqo $OUT/signed-target_files.zip IMAGES/system.img -d $OUT
-    mv $OUT/system.img $BUILD_DIR/system-"$1".img
 
-    echo "image copied to $BUILD_DIR/system-"$1".img"
+    if [ "$LOCAL_BUILD" = "1" ]; then
+        cp "$OUT/system.img" "$BUILD_DIR/system-$1.img"
+    else
+        make -j$(nproc --all) target-files-package otatools
+        bash "$BUILD_ROOT/sign.sh" "$KEYS_DIR" "$OUT/signed-target_files.zip"
+        unzip -jqo "$OUT/signed-target_files.zip" IMAGES/system.img -d "$OUT"
+        mv "$OUT/system.img" "$BUILD_DIR/system-$1.img"
+    fi
+
+    echo "image copied to $BUILD_DIR/system-$1.img"
     echo
 }
 
@@ -149,15 +159,17 @@ uploadOTA() {
 
 START=$(date +%s)
 
-# initRepos
-# syncRepos
-# applyPatches
+initRepos
+syncRepos
+applyPatches
 setupEnv
 buildTrebleApp
 buildVariants
 generatePackages
 generateOta
-uploadOTA
+if [ "$LOCAL_BUILD" != "1" ]; then
+    uploadOTA
+fi
 
 END=$(date +%s)
 ELAPSEDM=$(($(($END-$START))/60))
