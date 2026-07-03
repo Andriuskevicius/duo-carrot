@@ -1,7 +1,13 @@
-# duo-carrot — Surface Duo Dual Experience (fork)
+# Carrot OS
 
-> **This is [duo-carrot](https://github.com/Andriuskevicius/duo-carrot)** — a personal fork of [Archfx/duo-de](https://github.com/Archfx/duo-de).
-> See **[CARROT.md](CARROT.md)** for what changed: vanilla-only, no personal patches, **split screens when open** by default.
+**Carrot OS** is a lean Android ROM for **Microsoft Surface Duo 1 & 2** — a fork of [duo-de](https://github.com/Archfx/duo-de).
+
+| | |
+|---|---|
+| **Settings app** | Carrot OS Settings |
+| **About → System Image** | Carrot OS 15 |
+| **Build** | Vanilla only, no Google apps |
+| **Docs** | [CARROT.md](CARROT.md) |
 
 ---
 

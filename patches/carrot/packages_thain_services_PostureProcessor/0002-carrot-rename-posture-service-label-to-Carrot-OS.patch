@@ -1,0 +1,26 @@
+From 5922a5580a07429a5815d6aeacdc2515dc243829 Mon Sep 17 00:00:00 2001
+From: andriuskevicius <andriuskevicius.ernestas@gmail.com>
+Date: Fri, 3 Jul 2026 17:09:13 +0300
+Subject: [PATCH] carrot: rename posture service label to Carrot OS
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+---
+ src/main/AndroidManifest.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/main/AndroidManifest.xml b/src/main/AndroidManifest.xml
+index d53f1d3..2e5e87f 100644
+--- a/src/main/AndroidManifest.xml
++++ b/src/main/AndroidManifest.xml
+@@ -25,7 +25,7 @@
+ 		android:persistent="true"
+ 		android:process="com.thain.duo"
+ 		android:icon="@drawable/ic_settings"
+-        android:label="DUO-DE Posture Processor"
++        android:label="Carrot OS Posture Processor"
+ 		android:theme="@style/Overlays">
+ 		<service android:name="PostureProcessorService" android:exported="true" />
+ 		
+-- 
+2.40.0
+

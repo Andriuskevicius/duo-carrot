@@ -1,6 +1,6 @@
-# duo-carrot mods
+# Carrot OS
 
-Lean, hackable fork of [duo-de](https://github.com/Archfx/duo-de) for Surface Duo 1/2.
+Lean, hackable Android for **Surface Duo 1 & 2** — fork of [duo-de](https://github.com/Archfx/duo-de).
 
 ## Goals
 
@@ -8,6 +8,20 @@ Lean, hackable fork of [duo-de](https://github.com/Archfx/duo-de) for Surface Du
 - **No personal/ponces bloat patches** — skips OmniJaws, FaceSense, GMS spoofing, etc.
 - **Stock-like dual screens when open** — app on one panel, keyboard on the other (not merged tablet mode)
 - **Maximum tweakability** — small `patches/carrot/` layer on top of upstream duo-de
+
+## Carrot OS branding
+
+User-visible name is **Carrot OS** (not duo-de):
+
+| Location | Label |
+|----------|--------|
+| Settings → About → System Image | Carrot OS 15 |
+| Treble settings app | Carrot OS Settings |
+| Treble header | Carrot OS features |
+| Build display ID | Carrot OS 15 |
+| Release images | `carrot-arm64-ab-vanilla-15.0-*.img.xz` |
+
+Patches: `patches/carrot/platform_packages_apps_Settings/`, `treble_app/`, `PostureProcessor/`, `build/aosp.mk`
 
 ## Carrot-specific changes
 
@@ -18,7 +32,7 @@ When the device is fully open, duo-de normally merges both panels into one table
 - App runs on the **left** screen (or right — configurable)
 - **Keyboard** uses the other panel
 
-**Setting:** `Settings → Duo-DE Treble Settings → Posture → Split screens when open`
+**Setting:** `Settings → Carrot OS Settings → Posture → Split screens when open`
 
 System property: `persist.sys.phh.duo.disable_tablet_mode=1` (default)
 

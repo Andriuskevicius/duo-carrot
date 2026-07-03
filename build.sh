@@ -2,8 +2,8 @@
 
 echo
 echo "--------------------------------------"
-echo "       duo-carrot AOSP Buildbot       "
-echo "     fork of duo-de by Andriuskevicius"
+echo "         Carrot OS Buildbot           "
+echo "   Surface Duo — Andriuskevicius      "
 echo "--------------------------------------"
 echo
 
@@ -111,7 +111,7 @@ generatePackages() {
         [[ "$filename" == *"_a64"* ]] && arch="arm32_binder64" || arch="arm64"
         [[ "$filename" == *"_bvN"* ]] && variant="vanilla" || variant="gapps"
         [[ "$filename" == *"-vndklite"* ]] && vndk="-vndklite" || vndk=""
-        name="aosp-${arch}-ab-${variant}${vndk}-15.0-$buildDate"
+        name="carrot-${arch}-ab-${variant}${vndk}-15.0-$buildDate"
         xz -cv "$file" -T0 > $BUILD_DIR/"$name".img.xz
     done
     rm -rf $BUILD_DIR/system-*.img
@@ -124,7 +124,7 @@ generateOta() {
     buildDate="$(date +%Y%m%d)"
     timestamp="$START"
     json="{\"version\": \"$version\",\"date\": \"$timestamp\",\"variants\": ["
-    find $BUILD_DIR/ -name "aosp-*-15.0-$buildDate.img.xz" | sort | {
+    find $BUILD_DIR/ -name "carrot-*-15.0-$buildDate.img.xz" | sort | {
         while read file; do
             filename="$(basename $file)"
             [[ "$filename" == *"-arm32"* ]] && arch="a64" || arch="arm64"

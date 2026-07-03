@@ -2,21 +2,17 @@
 
 echo
 echo "--------------------------------------"
-echo "         AOSP 15.0 Uploadbot          "
-echo "                  by                  "
-echo "                ArchFX                "
+echo "       Carrot OS Uploadbot            "
 echo "--------------------------------------"
 echo
 
 set -e
 
 BL=$PWD/treble_aosp
-BD=$PWD/duo-de/builds
+BD=$PWD/duo-carrot/builds
 TAG="$(date +v%Y.%m.%d)"
-GUSER="archfx"
-# GREPO="duoPosture"
-# GREPO="duoTreble"
-GREPO="duo-de"
+GUSER="Andriuskevicius"
+GREPO="duo-carrot"
 
 SKIPOTA=false
 if [ "$1" == "--skip-ota" ]; then
@@ -25,13 +21,13 @@ fi
 
 createRelease() {
     echo "--> Creating release $TAG"
-    res=$(gh release create "$TAG" --repo "$GUSER/$GREPO" --title "$TAG"  )
+    res=$(gh release create "$TAG" --repo "$GUSER/$GREPO" --title "Carrot OS $TAG"  )
     echo
 }
 
 uploadAssets() {
     buildDate="$(date +%Y%m%d)"
-    find $BD/ -name "aosp-*-15.0-$buildDate.img.xz" | while read file; do
+    find $BD/ -name "carrot-*-15.0-$buildDate.img.xz" | while read file; do
         echo "--> Uploading $(basename $file)"
         gh release upload "$TAG" "$file" --repo "$GUSER/$GREPO"
         echo
